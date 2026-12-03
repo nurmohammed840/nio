@@ -118,6 +118,13 @@ impl TcpStream {
     }
 }
 
+impl AsRef<mio::net::TcpStream> for TcpStream {
+    #[inline]
+    fn as_ref(&self) -> &mio::net::TcpStream {
+        &self.0.io
+    }
+}
+
 impl TryFrom<std::net::TcpStream> for TcpStream {
     type Error = Error;
     fn try_from(stream: std::net::TcpStream) -> Result<Self> {

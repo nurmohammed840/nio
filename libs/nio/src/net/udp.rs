@@ -161,6 +161,13 @@ impl UdpSocket {
     }
 }
 
+impl AsRef<mio::net::UdpSocket> for UdpSocket {
+    #[inline]
+    fn as_ref(&self) -> &mio::net::UdpSocket {
+        &self.0.io
+    }
+}
+
 impl fmt::Debug for UdpSocket {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         self.0.fmt(f)
